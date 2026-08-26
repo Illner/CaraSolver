@@ -66,6 +66,10 @@ Hypergraph partitioning:
 * **-cd** — Cara (Linux and macOS) *(MCC-25 submission configuration)*
 * **-cs** — Cara (speed) (Linux and macOS) *(MCC-26 submission configuration)*
 
+> [!NOTE]
+> The Cara hypergraph partitioner (the **-cd** and **-cs** flags) is dynamic: KaHyPar (better cuts, slower) for larger components, PaToH (worse cuts, faster) for smaller ones.
+> The threshold that decides between KaHyPar and PaToH is determined at runtime from cache statistics.
+
 Files:
 * **-i** — specify the CNF file name
 
