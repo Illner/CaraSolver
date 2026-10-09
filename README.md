@@ -1,4 +1,8 @@
-# Cara
+<!-- # Cara -->
+
+<p align="center">
+  <img src="./logo.svg" alt="Cara" width="400">
+</p>
 
 An isomorphism-aware #SAT solver.
 
@@ -17,7 +21,8 @@ In its debut at the **[Model Counting Competition 2025](https://mccompetition.or
 * **2nd Place** (Track 1, Exact Model Counting)
 * **Best Newcomer Award**
 
-To the best of our knowledge, Cara is the **first isomorphism-aware #SAT solver** ever to participate in the MCC. Significantly, these results were achieved with isomorphism-aware caching enabled. This demonstrates that Cara remains competitive despite the overhead of this technique, which can be time-consuming on non-symmetric or less symmetric instances.
+To the best of our knowledge, Cara is the **first isomorphism-aware #SAT solver** ever to participate in the MCC. Significantly, these results were achieved with isomorphism-aware caching enabled. This demonstrates that Cara remains competitive
+despite the overhead of this technique, which can be time-consuming on non-symmetric or less symmetric instances.
 
 ## Running Cara
 
@@ -37,7 +42,8 @@ To run the #SAT solver:
 
 ```console
 ./Cara < -ph | -ka | -cd | -cs > -i input_file -nsm integer (min: 0, max: 10)
-       [ -mmbf positive_integer (default: 1) ] [ -m | -g ] [ -n | -ndc | -nsc ]
+       [ -mmbf positive_integer (default: 1) ] [ -seed integer (min: 0, max: 2147483646, default: randomised) ]
+       [ -m | -g ] [ -n | -ndc | -nsc ]
 ```
 
 ### Recommended Usage
@@ -61,6 +67,7 @@ On Windows:
 ### Configurations
 
 Hypergraph partitioning:
+
 * **-ph** — PaToH (Linux and macOS), hMETIS (Windows) *(**recommended** on Linux and macOS)*
 * **-ka** — KaHyPar (Linux, macOS, and Windows) *(**recommended** on Windows)*
 * **-cd** — Cara (Linux and macOS) *(MCC-25 submission configuration)*
@@ -71,20 +78,25 @@ Hypergraph partitioning:
 > The threshold that decides between KaHyPar and PaToH is determined at runtime from cache statistics.
 
 Files:
+
 * **-i** — specify the CNF file name
 
 SAT solvers:
+
 * **-m** — MiniSat *(default)*
 * **-g** — Glucose
 
 Preprocessing types of Cara caching scheme:
+
 * **-n** — none *(default)*
 * **-ndc** — remove duplicate clauses
 * **-nsc** — remove clauses subsumed by others
 
 Other options:
+
 * **-h** — print the help message
 * **-v** — print version information
+* **-seed** — set the seed *(default: randomised)*
 * **-nsm** — set the number of sample moments *(min: 0, max: 10)*
 * **-mmbf** — multiply the model count by this factor (for example, when using a preprocessor such as [Arjun](https://github.com/meelgroup/arjun) that reports a multiplier) *(default: 1)*
 
@@ -125,15 +137,13 @@ Cara ships with two test binaries. Run both to verify a build.
 
 * [Glucose 3.0 (d4v2 version)](https://github.com/crillab/d4v2)
 
+* [CaDiCaL 3.0.1 (Hydra version)](https://github.com/arminbiere/cadical) — _work in progress_
+
 * [MiniSat 2.2.0](https://github.com/niklasso/minisat) — _implemented, not used_
-
-* [Glucose 4.2.1](https://github.com/audemard/glucose) — _work in progress_
-
-* [CaDiCaL 3.0.0](https://github.com/arminbiere/cadical) — _work in progress_
 
 ### Hash Maps
 
-* [unordered_dense v4.9.1](https://github.com/martinus/unordered_dense)
+* [unordered_dense v5.3.1](https://github.com/martinus/unordered_dense)
 
 * [robin-hood-hashing 3.11.5](https://github.com/martinus/robin-hood-hashing)
 
@@ -146,6 +156,10 @@ Cara ships with two test binaries. Run both to verify a build.
 * [hMETIS 1.5.3](https://papers.karypis.org/glaros/software/metis/overview.html#hmetis---hypergraph--circuit-partitioning) — _used only on Windows_
 
 * [KaHyPar v.1.3.3](https://kahypar.org/) — _used on Linux, macOS, and Windows_
+
+### CNF Preprocessors
+
+* [bipe v1.1.0](https://github.com/jm62300/bipe) — _work in progress_
 
 ### Unit Testing
 
