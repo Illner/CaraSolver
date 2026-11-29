@@ -24,6 +24,18 @@ In its debut at the **[Model Counting Competition 2025](https://mccompetition.or
 To the best of our knowledge, Cara is the **first isomorphism-aware #SAT solver** ever to participate in the MCC. Significantly, these results were achieved with isomorphism-aware caching enabled. This demonstrates that Cara remains competitive
 despite the overhead of this technique, which can be time-consuming on non-symmetric or less symmetric instances.
 
+## 🕊️ Pigeonhole Principle
+
+On the functional pigeonhole principle, the prototypical symmetric problem, isomorphism-aware solvers (Cara, SymGanak) finish in seconds, while standard ones almost always time out.
+Cara is slower than SymGanak, but only marginally compared with the standard solvers, and it remains competitive with them on general instances (see Competition Results).
+
+| #Pigeons | #Holes |  Cara | SymGanak |   Ganak | D4 | SharpSAT-TD |
+|---------:|-------:|------:|---------:|--------:|---:|------------:|
+|       10 |     20 |  3.04 |     2.37 | 3176.17 |  — |           — |
+|       15 |     20 | 14.61 |     7.03 |       — |  — |           — |
+
+Times in seconds; "—" denotes a timeout (one hour).
+
 ## Running Cara
 
 To print the help:
@@ -43,7 +55,7 @@ To run the #SAT solver:
 ```console
 ./Cara < -ph | -ka | -cd | -cs > -i input_file -nsm integer (min: 0, max: 10)
        [ -mmbf positive_integer (default: 1) ] [ -seed integer (min: 0, max: 2147483646, default: randomised) ]
-       [ -m | -g ] [ -n | -ndc | -nsc ]
+       [ -c | -m | -g ] [ -n | -ndc | -nsc ]
 ```
 
 ### Recommended Usage
@@ -83,7 +95,8 @@ Files:
 
 SAT solvers:
 
-* **-m** — MiniSat *(default)*
+* **-c** — CaDiCaL *(default)*
+* **-m** — MiniSat
 * **-g** — Glucose
 
 Preprocessing types of Cara caching scheme:
@@ -127,23 +140,23 @@ Cara ships with two test binaries. Run both to verify a build.
 ```
 
 > [!NOTE]
-> The test takes around 10 minutes.
+> The test takes around 20 minutes.
 
 ## Third-Party Software
 
 ### SAT Solvers
 
+* [CaDiCaL 3.0.1 (Hydra version)](https://github.com/Illner/CaDiCaL)
+
 * [MiniSat 2.2.0 (d4v2 version)](https://github.com/crillab/d4v2)
 
 * [Glucose 3.0 (d4v2 version)](https://github.com/crillab/d4v2)
-
-* [CaDiCaL 3.0.1 (Hydra version)](https://github.com/arminbiere/cadical) — _work in progress_
 
 * [MiniSat 2.2.0](https://github.com/niklasso/minisat) — _implemented, not used_
 
 ### Hash Maps
 
-* [unordered_dense v5.3.1](https://github.com/martinus/unordered_dense)
+* [unordered_dense v5.3.3](https://github.com/martinus/unordered_dense)
 
 * [robin-hood-hashing 3.11.5](https://github.com/martinus/robin-hood-hashing)
 
