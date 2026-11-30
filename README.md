@@ -29,10 +29,10 @@ despite the overhead of this technique, which can be time-consuming on non-symme
 On the functional pigeonhole principle, the prototypical symmetric problem, isomorphism-aware solvers (Cara, SymGanak) finish in seconds, while standard ones almost always time out.
 Cara is slower than SymGanak, but only marginally compared with the standard solvers, and it remains competitive with them on general instances (see Competition Results).
 
-| #Pigeons | #Holes |  Cara | SymGanak |   Ganak | D4 | SharpSAT-TD |
-|---------:|-------:|------:|---------:|--------:|---:|------------:|
-|       10 |     20 |  3.04 |     2.37 | 3176.17 |  — |           — |
-|       15 |     20 | 14.61 |     7.03 |       — |  — |           — |
+| #Pigeons | #Holes |  Cara | SymGanak |   Ganak | D4 | SharpSAT-TD |                TiDiDi |
+|---------:|-------:|------:|---------:|--------:|---:|------------:|----------------------:|
+|       10 |     20 |  3.04 |     2.37 | 3176.17 |  — |           — | "the compile gave up" |
+|       15 |     20 | 14.61 |     7.03 |       — |  — |           — | "the compile gave up" |
 
 Times in seconds; "—" denotes a timeout (one hour).
 
